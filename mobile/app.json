@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "InterpreteArte",
-    "slug": "mobile",
+    "slug": "interprete-arte",
+    "scheme": "interpretearte",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -14,7 +15,8 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "br.com.carloswgama.interprete_arte"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -26,9 +28,6 @@
     },
     "runtimeVersion": {
       "policy": "appVersion"
-    },
-    "updates": {
-      "url": "https://u.expo.dev/4adce4df-52b0-4032-a56d-7f17851f902a"
     },
     "plugins": [
       "expo-font",

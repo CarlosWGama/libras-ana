@@ -3,10 +3,11 @@ import { View, Text, StyleSheet, TouchableOpacity, StatusBar, Modal, TextInput }
 import { Ionicons } from '@expo/vector-icons';
 import Toast from 'react-native-toast-message';
 import MaskInput from 'react-native-mask-input';
-import { RootStackScreenProps } from '../types/navigation';
-import { LibrasFAB } from '../components/GlobalComponents';
-import LibrasVideoButton from '../components/LibrasVideoButton';
-import { lookupPatient } from '../services/api';
+import { RootStackScreenProps } from '@/types/navigation';
+import { LibrasFAB } from '@/components/GlobalComponents';
+import LibrasVideoButton from '@/components/LibrasVideoButton';
+import { lookupPatient } from '@/services/api';
+import { VIDEO_HANDS } from '../../types/video-hands';
 
 type Props = RootStackScreenProps<'Recepcao'>;
 
@@ -75,7 +76,7 @@ export default function RecepcaoScreen({ navigation }: Props) {
               <LibrasVideoButton
                 title="Selecione uma opção"
                 description="Orientação em Libras para selecionar uma opção de atendimento."
-                videoSource={require('../../assets/videos/recepcao/selecione_opcao.mp4')}
+                videoSource={VIDEO_HANDS['SELECIONE_OPCAO']}
               />
             </View>
           </View>
@@ -101,7 +102,7 @@ export default function RecepcaoScreen({ navigation }: Props) {
             <LibrasVideoButton
               title="Primeiro Atendimento"
               description="Explicação em Libras sobre o primeiro atendimento e o cadastro de paciente."
-              videoSource={require('../../assets/videos/recepcao/primeiro_atendimento.mp4')}
+              videoSource={VIDEO_HANDS['SOU_PACIENTE__PRIMEIRO_ATENDIMENTO']}
             />
           </View>
         </View>
@@ -126,7 +127,7 @@ export default function RecepcaoScreen({ navigation }: Props) {
             <LibrasVideoButton
               title="Já Tenho Cadastro"
               description="Explicação em Libras para pacientes que já possuem cadastro."
-              videoSource={require('../../assets/videos/recepcao/tenho_cadastro.mp4')}
+              videoSource={VIDEO_HANDS['SOU_PACIENTE__JA_TENHO_CADASTRO']}
             />
           </View>
         </View>
@@ -150,7 +151,7 @@ export default function RecepcaoScreen({ navigation }: Props) {
             <LibrasVideoButton
               title="Anamnese Guiada"
               description="Explicação em Libras sobre o fluxo de anamnese guiada."
-              videoSource={require('../../assets/videos/recepcao/anamnese_guiada.mp4')}
+              videoSource={VIDEO_HANDS['SOU_PACIENTE__ANAMNESE_GUIADA']}
             />
           </View>
         </View>

@@ -7,9 +7,9 @@ import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import Toast from 'react-native-toast-message';
 import MaskInput from 'react-native-mask-input';
-import { RootStackScreenProps } from '../types/navigation';
-import { LibrasFAB } from '../components/GlobalComponents';
-import { createPatient } from '../services/api';
+import { RootStackScreenProps } from '@/types/navigation';
+import { LibrasFAB } from '@/components/GlobalComponents';
+import { createPatient } from '@/services/api';
 
 type Props = RootStackScreenProps<'PacienteCadastro'>;
 

@@ -22,7 +22,9 @@ type LibrasVideoPlayerProps = {
 };
 
 function LibrasVideoPlayer({ title, videoSource }: LibrasVideoPlayerProps) {
-  const player = useVideoPlayer(videoSource, (videoPlayer) => {
+  const url = `${process.env.EXPO_PUBLIC_API_URL}/api/video_hand${videoSource}`
+  console.log(url);
+  const player = useVideoPlayer(url, (videoPlayer) => {
     videoPlayer.loop = true;
     videoPlayer.play();
   });

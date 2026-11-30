@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, Modal, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { RootStackScreenProps } from '../types/navigation';
+import { RootStackScreenProps } from '@/types/navigation';
 
 type Props = RootStackScreenProps<'Sintomas'>;
 

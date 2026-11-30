@@ -15,12 +15,12 @@ import SelectionProfileScreen from '../screens/SelectionProfileScreen';
 import GestaoProfissionaisScreen from '../screens/GestaoProfissionaisScreen';
 
 // 2. Fluxo do Paciente (Totem)
-import RecepcaoScreen from '../screens/RecepcaoScreen';
-import AnamneseScreen from '../screens/AnamneseScreen';
-import PacienteCadastroScreen from '../screens/PacienteCadastroScreen';
-import PacienteEsperaScreen from '../screens/PacienteEsperaScreen';
-import SintomasScreen from '../screens/SintomasScreen';
-import ResumoScreen from '../screens/ResumoScreen';
+import RecepcaoScreen from '../screens/paciente/RecepcaoScreen';
+import AnamneseScreen from '../screens/paciente/AnamneseScreen';
+import PacienteCadastroScreen from '../screens/paciente/PacienteCadastroScreen';
+import PacienteEsperaScreen from '../screens/paciente/PacienteEsperaScreen';
+import SintomasScreen from '../screens/paciente/SintomasScreen';
+import ResumoScreen from '../screens/paciente/ResumoScreen';
 
 // 3. Fluxo do Médico
 import MedicoDashboardScreen from '../screens/MedicoDashboardScreen';

@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, StatusBar, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { RootStackScreenProps } from '../types/navigation';
-import { LibrasFAB } from '../components/GlobalComponents';
-import { getPatientStatus } from '../services/api';
+import { RootStackScreenProps } from '@/types/navigation';
+import { LibrasFAB } from '@/components/GlobalComponents';
+import { getPatientStatus } from '@/services/api';
 
 type Props = RootStackScreenProps<'PacienteEspera'>;
 

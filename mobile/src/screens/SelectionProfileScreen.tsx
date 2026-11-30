@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { RootStackScreenProps } from '../types/navigation';
 import LibrasVideoButton from '../components/LibrasVideoButton';
+import { VIDEO_HANDS } from '../types/video-hands';
 
 type Props = RootStackScreenProps<'SelectionProfile'>;
 
@@ -18,7 +19,7 @@ export default function SelectionProfileScreen({ navigation }: Props) {
             <LibrasVideoButton
               title="Bem-vindo(a)!"
               description="Mensagem de boas-vindas traduzida em Libras."
-              videoSource={require('../../assets/videos/selection_profile/bem_vindo.mp4')}
+              videoSource={VIDEO_HANDS['BEM_VINDO']}
             />
           </View>
           <View style={styles.subtitleRow}>
@@ -26,7 +27,7 @@ export default function SelectionProfileScreen({ navigation }: Props) {
             <LibrasVideoButton
               title="Selecione seu perfil"
               description="Orientação em Libras para escolher como usar o aplicativo."
-              videoSource={require('../../assets/videos/selection_profile/escolhe_perfil.mp4')}
+              videoSource={VIDEO_HANDS['SOU_PACIENTE__COMO_USAR_APP']}
             />
           </View>
         </View>
@@ -70,7 +71,7 @@ export default function SelectionProfileScreen({ navigation }: Props) {
               <LibrasVideoButton
                 title="Sou Paciente"
                 description="Explicação em Libras sobre o acesso destinado ao paciente."
-                videoSource={require('../../assets/videos/selection_profile/paciente.mp4')}
+                videoSource={VIDEO_HANDS['SOU_PACIENTE']}
               />
             </View>
           </View>
@@ -93,7 +94,7 @@ export default function SelectionProfileScreen({ navigation }: Props) {
               <LibrasVideoButton
                 title="Sou Profissional de Saúde"
                 description="Explicação em Libras sobre o acesso destinado ao profissional de saúde."
-                videoSource={require('../../assets/videos/selection_profile/profissional_saude.mp4')}
+                videoSource={VIDEO_HANDS['SOU_PROFISSIONAL_SAUDE']}
               />
             </View>
           </View>

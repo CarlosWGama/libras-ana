@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
-import { HealthHeader, LibrasFAB } from '../components/GlobalComponents';
+import { HealthHeader, LibrasFAB } from '@/components/GlobalComponents';
 import { Ionicons } from '@expo/vector-icons';
 import Toast from 'react-native-toast-message';
-import { createPatient } from '../services/api';
+import { createPatient } from '@/services/api';
 
 export default function AnamneseScreen({ navigation }: any) {
   const [nome, setNome] = useState('');

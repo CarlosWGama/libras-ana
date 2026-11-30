@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.responses import FileResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -28,6 +29,15 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = Path(os.getenv("INTERPRETARTE_DATA_DIR", BASE_DIR / "data"))
 DB_PATH = DATA_DIR / "backend.db"
+VIDEOS_APP_DIR = Path(os.getenv("INTERPRETARTE_VIDEOS_DIR", BASE_DIR / "videos_app"))
+VIDEO_MEDIA_TYPES = {
+    ".mp4": "video/mp4",
+    ".m4v": "video/mp4",
+    ".webm": "video/webm",
+    ".mov": "video/quicktime",
+    ".avi": "video/x-msvideo",
+    ".mkv": "video/x-matroska",
+}
 
 router = APIRouter(prefix="/api", tags=["api"])
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -604,6 +614,37 @@ def _parse_iso_datetime(value: str) -> Optional[datetime]:
 @router.get("/health")
 def health_check() -> Dict[str, str]:
     return {"status": "ok"}
+
+
+@router.get("/video_hand/{caminho_para_video:path}")
+def get_video_hand(caminho_para_video: str) -> FileResponse:
+    """Serve a video file from the videos_app directory when it exists."""
+    cleaned_path = caminho_para_video.strip().replace("\\", "/")
+    if not cleaned_path:
+        raise HTTPException(status_code=404, detail="Vídeo não encontrado")
+
+    parts = cleaned_path.split("/")
+    if (
+        "\x00" in cleaned_path
+        or cleaned_path.startswith("/")
+        or any(part in {"", ".", ".."} for part in parts)
+    ):
+        raise HTTPException(status_code=400, detail="Caminho de vídeo inválido")
+
+    relative_path = Path(*parts)
+    if relative_path.is_absolute() or relative_path.drive:
+        raise HTTPException(status_code=400, detail="Caminho de vídeo inválido")
+
+    base_dir = VIDEOS_APP_DIR.resolve()
+    video_path = (base_dir / relative_path).resolve()
+    if not video_path.is_relative_to(base_dir) or video_path == base_dir:
+        raise HTTPException(status_code=400, detail="Caminho de vídeo inválido")
+
+    media_type = VIDEO_MEDIA_TYPES.get(video_path.suffix.lower())
+    if not video_path.is_file() or video_path.name.startswith(".") or media_type is None:
+        raise HTTPException(status_code=404, detail="Vídeo não encontrado")
+
+    return FileResponse(path=video_path, media_type=media_type)
 
 
 @router.post("/auth/login")
