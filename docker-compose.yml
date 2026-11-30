@@ -2,10 +2,11 @@ services:
   app:
     build: .
     ports:
-      - "8000:8000"
+      - "8001:8000"
     volumes:
       - ./src:/app/src
       - ./data:/app/data
+      - ./videos_app:/app/videos_app
       - ./credentials:/app/credentials
       - ./models:/app/models
     command: uvicorn src.ws_server:app --host 0.0.0.0 --port 8000 --reload
