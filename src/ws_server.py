@@ -12,16 +12,18 @@ The mobile app should point ``EXPO_PUBLIC_API_URL`` to this server.
 """
 import json
 import os
+import tempfile
+import uuid
+import zipfile
 from typing import Dict, List
 
 import cv2
+import h5py
 import numpy as np
 import mediapipe as mp
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.responses import HTMLResponse
 from starlette.concurrency import run_in_threadpool
-import tempfile
-import uuid
 from tensorflow.keras.models import load_model
 
 try:
@@ -56,6 +58,61 @@ app.include_router(api_router)
 mp_holistic = mp.solutions.holistic
 
 
+def _load_keras_cross_platform(model_path: str):
+    """Load a Keras model, fixing Windows backslash HDF5 weight paths on POSIX."""
+    try:
+        return load_model(model_path, compile=False)
+    except ValueError as exc:
+        if (
+            not model_path.endswith(".keras")
+            or "received 0 variables" not in str(exc)
+            or not zipfile.is_zipfile(model_path)
+        ):
+            raise
+
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        src_h5 = os.path.join(tmp_dir, "src.weights.h5")
+        dst_h5 = os.path.join(tmp_dir, "dst.weights.h5")
+        fixed_keras = os.path.join(tmp_dir, "fixed.keras")
+
+        with zipfile.ZipFile(model_path, "r") as zin:
+            if "model.weights.h5" not in zin.namelist():
+                raise ValueError(f"Arquivo {model_path} não contém model.weights.h5")
+
+            with open(src_h5, "wb") as f:
+                f.write(zin.read("model.weights.h5"))
+
+            with h5py.File(src_h5, "r") as src, h5py.File(dst_h5, "w") as dst:
+                for attr_key, attr_val in src.attrs.items():
+                    dst.attrs[attr_key] = attr_val
+
+                def _copy_item(name, obj):
+                    normalized = name.replace("\\", "/")
+                    if isinstance(obj, h5py.Group):
+                        grp = dst.require_group(normalized)
+                        for k, v in obj.attrs.items():
+                            grp.attrs[k] = v
+                    elif isinstance(obj, h5py.Dataset):
+                        parent_path, ds_name = (
+                            normalized.rsplit("/", 1) if "/" in normalized else ("", normalized)
+                        )
+                        parent = dst.require_group(parent_path) if parent_path else dst
+                        ds = parent.create_dataset(ds_name, data=obj[()])
+                        for k, v in obj.attrs.items():
+                            ds.attrs[k] = v
+
+                src.visititems(_copy_item)
+
+            with zipfile.ZipFile(fixed_keras, "w") as zout:
+                for item in zin.infolist():
+                    if item.filename == "model.weights.h5":
+                        zout.write(dst_h5, arcname="model.weights.h5")
+                    else:
+                        zout.writestr(item, zin.read(item.filename))
+
+        return load_model(fixed_keras, compile=False)
+
+
 def load_artifacts():
     global DEFAULT_THRESHOLD, DEFAULT_MARGIN, TEMPERATURE
     model = None
@@ -63,7 +120,7 @@ def load_artifacts():
     for p in MODEL_PATHS:
         if os.path.exists(p):
             try:
-                model = load_model(p)
+                model = _load_keras_cross_platform(p)
                 loaded_path = p
                 print(f"Loaded model: {p}")
                 break
