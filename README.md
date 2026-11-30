@@ -48,6 +48,17 @@ Inicie o backend no primeiro terminal:
 .\venv\Scripts\python.exe -m uvicorn src.ws_server:app --host 0.0.0.0 --port 8000
 ```
 
+
+---
+
+#### Versão Sem Script
+```powershell
+py -3.10 -m venv venv
+.\venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn src.ws_server:app --host 0.0.0.0 --port 8000
+```
+
 Inicie o aplicativo no segundo terminal:
 
 ```powershell
